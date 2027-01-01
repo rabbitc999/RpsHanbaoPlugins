@@ -1,6 +1,6 @@
 # 石头剪刀布（RpsHanbaoPlugins）
 
-Hanbao 的独立插件仓库，插件 id 保持 `rps` 不变，供 [Hanbao](https://github.com/rabbitc999/Hanbao) 在构建期按附加仓库链接注入或直接导入 zip 使用。
+Hanbao 的独立插件仓库，插件 id 保持 `rps` 不变，供 [HanbaoApp](https://github.com/rabbitc999/HanbaoApp) 在构建期按附加仓库链接注入或直接导入 zip 使用。
 和角色玩石头剪刀布，玩点你猜我出什么的小心思。
 
 ## 怎么开始
