@@ -1,0 +1,65 @@
+# 插件清单：字段口径与 Hanbao 宿主一致，详细文档见仓库 README 与 https://github.com/rabbitc999/Hanbao
+
+# ---- 基本信息 ----
+# 插件唯一标识（字母数字/-/_，与目录名一致）
+id = "rps"
+# 插件列表显示名称
+name = "石头剪刀布"
+# 展示用作者名
+author = "小兔糖糖_OvO"
+# 命名空间：同名包用 authorId.pluginId 区分
+authorId = "rabbitc"
+# 语义化版本，用于依赖比较与升级提示
+version = "2.1.0"
+# 许可证名或 SPDX 标识（如 MIT、Apache-2.0），空串表示未声明
+license = "MIT"
+
+# 插件协议版本（当前宿主为 1）
+apiVersion = 1
+# 可选插件：默认不进标准 APK / CLI，需 --all-plugin 才全量打包
+optional = true
+
+# ---- 文件与设置 ----
+# 给模型看的使用说明（Markdown，由 on_prompt 的 inject_skill 控制是否注入）
+skill = ["SKILL.md"]
+# 入口脚本：debug 为 main.lua，release 构建改写为 main.luac
+entry = "main.lua"
+# 插件详情页展示的介绍文件
+readme = "README.md"
+
+# ---- 能力声明 ----
+# "prompt" 注入上下文，"tool" 注册函数调用，可同时声明
+kind = ["prompt", "tool"]
+# 事件钩子：on_prompt / on_outbound / on_message / on_load / on_settings_changed；空数组表示对话不唤醒
+hooks = ["on_prompt", "on_outbound"]
+# 工具名列表，main.lua 需导出同名 spec()/handle_tool() 或全局函数
+tools = ["rps_start", "rps_play", "rps_stop"]
+# 权限白名单：storage / location / secret / network:<host> / open_url 等
+permissions = ["storage", "ui:webview"]
+
+# ---- 设置分组：section 为一级标题，items 为具体设置项 ----
+[[settings]]
+section = "猜拳设置"
+
+# ---- 设置项：key / type / default / label / options ----
+[[settings.items]]
+key = "chat_enabled"
+type = "bool"
+default = "true"
+label = "允许在对话里猜拳"
+
+# ---- 聊天加号面板入口：point=chat_more 时显示 ----
+[[ui]]
+point = "chat_more"
+label = "猜拳"
+icon = "icon.svg"
+
+# ---- 点击入口直接执行的工具与开局参数（direct=true 时不出画布页） ----
+[ui.launch]
+tool = "rps_start"
+args = "{\"mode\":\"canvas\"}"
+title = "石头剪刀布"
+
+# ---- HTML 画布入口（单文件内联，替代旧 SVG 画布协议）----
+[webview]
+entry = "web/index.html"
